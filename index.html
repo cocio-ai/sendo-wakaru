@@ -216,17 +216,11 @@
       const diffTime = expirationDate - startDate;
       const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
       
-      // 2. 【修正】撤去予定日の計算（「本日」＋「残り販売日数」）
-      const todayForCalc = new Date(); // アプリを操作している「今日」を取得
-      todayForCalc.setHours(0, 0, 0, 0);
+      // 2. 撤去予定日は賞味期限そのもの（STをいつ入れてもズレない）
+      const options = { year: 'numeric', month: 'numeric', day: 'numeric', weekday: 'short' };
+      const formattedRemovalDate = expirationDate.toLocaleDateString('ja-JP', options);
       
-      const removalDate = new Date(todayForCalc);
-      removalDate.setDate(todayForCalc.getDate() + diffDays);
-      
-      const options = { month: 'numeric', day: 'numeric', weekday: 'short' };
-      const formattedRemovalDate = removalDate.toLocaleDateString('ja-JP', options);
-      
-      removalDateEl.textContent = "撤去予定日: " + formattedRemovalDate;
+      removalDateEl.textContent = diffDays < 0 ? "撤去予定日: --月--日" : "撤去予定日: " + formattedRemovalDate;
 
       resultCard.className = "card result-card"; 
       
