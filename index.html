@@ -220,7 +220,7 @@
       const options = { year: 'numeric', month: 'numeric', day: 'numeric', weekday: 'short' };
       const formattedRemovalDate = expirationDate.toLocaleDateString('ja-JP', options);
       
-      removalDateEl.textContent = diffDays < 0 ? "撤去予定日: --月--日" : "撤去予定日: " + formattedRemovalDate;
+      removalDateEl.textContent = diffDays < 0 ? "すぐに売り場から撤去してください" : "撤去予定日: " + formattedRemovalDate;
 
       resultCard.className = "card result-card"; 
       
