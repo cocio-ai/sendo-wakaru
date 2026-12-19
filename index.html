@@ -4,7 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>鮮度簡単わかる君</title>
-<link rel="apple-touch-icon" href="icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon.png">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#F2F2F7">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -216,9 +217,12 @@
       const diffTime = expirationDate - startDate;
       const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
       
-      // 2. 撤去予定日は賞味期限そのもの（STをいつ入れてもズレない）
+      // 2. 撤去予定日は「今日 + 残り販売日数」
+      const removalDate = new Date();
+      removalDate.setHours(0, 0, 0, 0);
+      removalDate.setDate(removalDate.getDate() + diffDays);
       const options = { year: 'numeric', month: 'numeric', day: 'numeric', weekday: 'short' };
-      const formattedRemovalDate = expirationDate.toLocaleDateString('ja-JP', options);
+      const formattedRemovalDate = removalDate.toLocaleDateString('ja-JP', options);
       
       removalDateEl.textContent = diffDays < 0 ? "すぐに売り場から撤去してください" : "撤去予定日: " + formattedRemovalDate;
 
