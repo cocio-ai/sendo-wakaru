@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>鮮度簡単わかる君</title>
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon-v2.png">
+<link rel="icon" type="image/png" href="apple-touch-icon-v2.png">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#F2F2F7">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -44,6 +44,94 @@
   }
 
   .card {
+    background-color: var(--card-bg);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  }
+  
+  .input-group {
+    margin-bottom: 24px;
+  }
+  .input-group:last-child {
+    margin-bottom: 0;
+  }
+
+  .label-area {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+
+  h2 {
+    font-size: 15px;
+    font-weight: 600;
+    margin: 0;
+    color: var(--text-sub);
+  }
+
+  .today-btn {
+    background-color: rgba(0, 122, 255, 0.1);
+    color: var(--primary-color);
+    border: none;
+    padding: 6px 12px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  input[type="date"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 100%;
+    height: 50px;
+    font-size: 18px;
+    font-family: inherit;
+    padding: 0 16px;
+    background-color: #F9F9F9;
+    border: 1px solid #E5E5EA;
+    border-radius: 12px;
+    box-sizing: border-box;
+    color: var(--text-main);
+    outline: none;
+  }
+
+  input[type="date"]:focus {
+    border-color: var(--primary-color);
+    background-color: #FFF;
+  }
+
+  .result-card {
+    text-align: center;
+    transition: background-color 0.3s ease;
+  }
+
+  .remaining-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: inherit;
+    opacity: 0.8;
+  }
+
+  .remaining-days {
+    font-size: 56px;
+    font-weight: 800;
+    margin: 5px 0;
+    line-height: 1.1;
+  }
+  
+  .removal-date {
+    font-size: 16px;
+    font-weight: 600;
+    margin-top: 10px;
+    padding-top: 15px;
+    border-top: 1px dashed rgba(0,0,0,0.1);
+  }
+
+  .status-neutral {
     background-color: var(--card-bg);
     border-radius: 16px;
     padding: 20px;
